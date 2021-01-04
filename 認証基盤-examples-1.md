@@ -5,12 +5,14 @@ Cognito User Pool に登録されているユーザーを認証する実装例�
 
 ### 環境情報
 
+#### application
 - PHP 8        (on Debian buster)
 - Laravel 8    (on Debian buster)
 - Node.js 14.2 (on Alpine Linux)
 - NGINX 1.18   (on Alpine Linux)
 - No DB 
 
+#### infrastructure
 - Terraform 0.13.5
   - provider registry.terraform.io/hashicorp/aws v3.22.0
 - tflint 0.22.0
