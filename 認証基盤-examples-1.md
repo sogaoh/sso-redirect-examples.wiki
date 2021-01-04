@@ -115,6 +115,7 @@ logout_urls = [
 ```
 0. Cognito User Pool で必要項目を設定
   0.1. IaC(Terraform) で設定する場合
+    0.1.0. infrastructures/aws-cognito/terraform.tfvars の全項目を設定
     0.1.1. terraform init
     0.1.2. terraform plan
     0.1.3. tflint --deep
