@@ -11,6 +11,10 @@ Cognito User Pool に登録されているユーザーを認証する実装例�
 - NGINX 1.18   (on Alpine Linux)
 - No DB 
 
+- Terraform 0.13.5
+  - provider registry.terraform.io/hashicorp/aws v3.22.0
+- tflint 0.22.0
+
 
 ### アプリケーションの起動に必要な設定項目
 
@@ -33,6 +37,34 @@ AWS_COGNITO_USER_POOL_ID_C=   # Cognito User Pool ID
 
     
 ### Cognito User Pool の設定項目
+
+#### IaC 
+
+infrastructures/aws-cognito/terraform.tfvars
+
+```tfvars
+
+region = "ap-northeast-1"
+
+aws_access_key = "<YOUR_ACCESS_KEY>"
+aws_secret_key = "<YOUR_SECRET_KEY>"
+
+user_pool_name        = "<YOUR_USER_POOL_NAME>"
+user_pool_client_name = "<YOUR_USER_POOL_CLIENT_NAME>"
+user_pool_domain_name = "<YOUR_USER_POOL_DOMAIN_NAME>"   # 'cognito' を含めるとエラーになる
+
+callback_urls = [
+  "http://localhost:3070/sso/cognito/callback",  # example
+]
+logout_urls = [
+  "http://localhost:3070/sso/cognito/logout",    # example
+]
+
+```
+
+
+#### Manually
+
 1. ユーザープールを作成する
     - **プール名**
     - どのように確認するか 
@@ -80,6 +112,11 @@ AWS_COGNITO_USER_POOL_ID_C=   # Cognito User Pool ID
 
 ```
 0. Cognito User Pool で必要項目を設定
+  0.1. IaC(Terraform) で設定する場合
+    0.1.1. terraform init
+    0.1.2. terraform plan
+    0.1.3. tflint --deep
+    0.1.4. terraform apply 
 1. applications/run/.env.local の全項目を設定
 2. cd /path/to/applications/run
 3. make local  # local用 .env をコピーしてローカル環境を起動
