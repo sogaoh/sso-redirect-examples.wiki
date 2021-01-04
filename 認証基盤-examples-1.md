@@ -146,7 +146,7 @@ logout_urls = [
     - [トークン取得](https://docs.aws.amazon.com/ja_jp/cognito/latest/developerguide/token-endpoint.html)
     - [USERINFO](https://docs.aws.amazon.com/ja_jp/cognito/latest/developerguide/userinfo-endpoint.html)
     - [ログアウト](https://docs.aws.amazon.com/ja_jp/cognito/latest/developerguide/logout-endpoint.html)
-- Terraform Registry > Providers - hashicorp- aws
+- Terraform Registry > Providers - hashicorp - aws
     - [Resource: aws_cognito_user_pool](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool)
     - [Resource: aws_cognito_user_pool_client](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool_client)
     - [Resource: aws_cognito_user_pool_domain](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool_domain)
