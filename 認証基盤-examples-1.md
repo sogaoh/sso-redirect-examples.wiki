@@ -153,6 +153,6 @@ logout_urls = [
     - [Resource: aws_cognito_user_pool_domain](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool_domain)
 
 
-[^1]: [tflint v0.23.0](https://github.com/terraform-linters/tflint/releases/tag/v0.23.0) にて `--deep` オプションは削除されたので `.tflint.hcl` で対応。
+[^1]: [tflint v0.23.0](https://github.com/terraform-linters/tflint/releases/tag/v0.23.0) にて `--deep` オプションは削除されたので `.tflint.hcl` で対応。  
 [^2]: サインイン・サインアウト時にURLがアドレスバーに出るので。  
 [^3]: 必須項目の記述が足りていないと思われます。特にログアウト。applications/auth-client/app/Libs/Sso/CognitoAuthRequest.php#buildLogoutRequestで設定されている項目が必要です。
