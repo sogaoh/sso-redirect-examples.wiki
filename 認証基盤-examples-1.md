@@ -15,7 +15,8 @@ Cognito User Pool に登録されているユーザーを認証する実装例�
 #### infrastructure
 - Terraform 0.13.5
   - provider registry.terraform.io/hashicorp/aws v3.22.0
-- tflint 0.22.0
+- tflint 0.23.0
+  - ruleset.aws (0.1.1-bundled) [^1]
 
 
 ### アプリケーションの起動に必要な設定項目
@@ -105,7 +106,7 @@ logout_urls = [
             - (ホストされたUI) : ドメイン名を設定してあると起動できる。ただし、state がつかない。デモ用？
     - ドメイン名
         - Amazon Cognito ドメイン
-            - **ドメインのプレフィックス** : 適宜設定。長めにしておいた方が良さそう。 [^1]
+            - **ドメインのプレフィックス** : 適宜設定。長めにしておいた方が良さそう。 [^2]
 1. フェデレーション
     - (変更点なし)    
 
@@ -118,7 +119,7 @@ logout_urls = [
     0.1.0. infrastructures/aws-cognito/terraform.tfvars の全項目を設定
     0.1.1. terraform init
     0.1.2. terraform plan
-    0.1.3. tflint --deep
+    0.1.3. tflint    # --deep は v0.23.0 で Remove 
     0.1.4. terraform apply 
 1. applications/run/.env.local の全項目を設定
 2. cd /path/to/applications/run
@@ -141,7 +142,7 @@ logout_urls = [
 
 - [ユーザープールの開始方法 - Amazon Cognito](https://docs.aws.amazon.com/ja_jp/cognito/latest/developerguide/getting-started-with-cognito-user-pools.html)    
 - [AWSリージョンコード一覧](https://docs.aws.amazon.com/ja_jp/general/latest/gr/rande.html#regional-endpoints)
-- Cognito User Pool Auth API [^2]
+- Cognito User Pool Auth API [^3]
     - [ログイン](https://docs.aws.amazon.com/ja_jp/cognito/latest/developerguide/login-endpoint.html)
     - [トークン取得](https://docs.aws.amazon.com/ja_jp/cognito/latest/developerguide/token-endpoint.html)
     - [USERINFO](https://docs.aws.amazon.com/ja_jp/cognito/latest/developerguide/userinfo-endpoint.html)
@@ -152,5 +153,6 @@ logout_urls = [
     - [Resource: aws_cognito_user_pool_domain](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool_domain)
 
 
-[^1]: サインイン・サインアウト時にURLがアドレスバーに出るので。  
-[^2]: 必須項目の記述が足りていないと思われます。特にログアウト。applications/auth-client/app/Libs/Sso/CognitoAuthRequest.php#buildLogoutRequestで設定されている項目が必要です。
+[^1]: [tflint v0.23.0](https://github.com/terraform-linters/tflint/releases/tag/v0.23.0) にて `--deep` オプションは削除されたので `.tflint.hcl` で対応。
+[^2]: サインイン・サインアウト時にURLがアドレスバーに出るので。  
+[^3]: 必須項目の記述が足りていないと思われます。特にログアウト。applications/auth-client/app/Libs/Sso/CognitoAuthRequest.php#buildLogoutRequestで設定されている項目が必要です。
