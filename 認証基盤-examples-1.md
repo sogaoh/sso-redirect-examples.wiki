@@ -116,7 +116,7 @@ logout_urls = [
 ```
 0. Cognito User Pool で必要項目を設定
   0.1. IaC(Terraform) で設定する場合
-    0.1.0. infrastructures/aws-cognito/terraform.tfvars の全項目を設定
+    0.1.0. infrastructures/aws/cognito/terraform.tfvars の全項目を設定
     0.1.1. terraform init
     0.1.2. terraform plan
     0.1.3. tflint    # --deep は v0.23.0 で Remove 
@@ -135,6 +135,21 @@ logout_urls = [
 
 そのほか、Makefile にいくつか便利コマンドを用意してます。
 キャッシュのクリアなどで利用できると思います。
+```
+
+
+#### コンテナイメージ整備方法
+AWS ECS 等で利用可能となる想定のコンテナイメージ作成を簡素化してあります。
+
+```
+1. applications/.env.local の全項目を設定
+2. cd /path/to/applications
+3. make build  # sso-redirect-examples/web, sso-redirect-examples/client コンテナが build されます
+   - `make build BLDARG_NODEV_OPT=--build-arg=NO_DEV_OPT=` とすることで、image でありながら test 可能なコンテナを build もできます
+   - その場合、 次に make up -> make cln -> (コンテナ内で) make test 
+4. make run-web / make run-cln でイメージの中身を確認できます
+
+コンテナレジストリに PUSH して利用する等、適宜後続作業を行ってください
 ```
 
 
