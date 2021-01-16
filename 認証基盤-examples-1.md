@@ -144,7 +144,7 @@ AWS ECS 等で利用可能となる想定のコンテナイメージ作成を簡
 ```
 1. applications/.env.local の全項目を設定
 2. cd /path/to/applications
-3. make build  # sso-redirect-examples/web, sso-redirect-examples/client コンテナが build されます
+3. make build  # auth-client/nginx-proxy, auth-client/laravel-app コンテナが build されます
    - `make build BLDARG_NODEV_OPT=--build-arg=NO_DEV_OPT=` とすることで、image でありながら test 可能なコンテナを build もできます
    - その場合、 次に make up -> make cln -> (コンテナ内で) make test 
 4. make run-web / make run-cln でイメージの中身を確認できます
@@ -166,6 +166,8 @@ AWS ECS 等で利用可能となる想定のコンテナイメージ作成を簡
     - [Resource: aws_cognito_user_pool](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool)
     - [Resource: aws_cognito_user_pool_client](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool_client)
     - [Resource: aws_cognito_user_pool_domain](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cognito_user_pool_domain)
+    - [Resource: aws_ecr_repository](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecr_repository)
+    - [Resource: aws_ecr_lifecycle_policy](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ecr_lifecycle_policy)
 
 
 [^1]: [tflint v0.23.0](https://github.com/terraform-linters/tflint/releases/tag/v0.23.0) にて `--deep` オプションは削除されたので `.tflint.hcl` で対応。  
