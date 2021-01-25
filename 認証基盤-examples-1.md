@@ -13,9 +13,9 @@ Cognito User Pool に登録されているユーザーを認証する実装例�
 - No DB 
 
 #### infrastructure
-- Terraform 0.13.5
-  - provider registry.terraform.io/hashicorp/aws v3.22.0
-- tflint 0.23.0
+- Terraform 0.13.5 〜
+  - provider registry.terraform.io/hashicorp/aws v3.22.0 〜
+- tflint 0.23.0 〜
   - ruleset.aws (0.1.1-bundled) [^1]
 
 
