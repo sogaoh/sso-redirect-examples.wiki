@@ -6,17 +6,19 @@ Cognito User Pool に登録されているユーザーを認証する実装例�
 ### 環境情報
 
 #### application
-- PHP 8        (on Debian buster)
-- Laravel 8    (on Debian buster)
-- Node.js 14.2 (on Alpine Linux)
-- NGINX 1.18   (on Alpine Linux)
-- No DB 
+- PHP 8         (on Debian buster)
+- Laravel 8     (on Debian buster)
+- Node.js 14.15 (on Alpine Linux)
+- NGINX 1.18    (on Alpine Linux)
+- Redis 6.0     (on Alpine Linux) 
+- MySQL 8.0     (on Debian buster)
 
 #### infrastructure
 - Terraform 0.13.5 〜
   - provider registry.terraform.io/hashicorp/aws v3.22.0 〜
 - tflint 0.23.0 〜
   - ruleset.aws (0.1.1-bundled) [^1]
+- ecspresso v1.3.2
 
 
 ### アプリケーションの起動に必要な設定項目
@@ -36,6 +38,14 @@ AWS_COGNITO_REGION_C=         # リージョンコード (ap-northeast-1 を想�
 AWS_COGNITO_CLIENT_ID_C=      # アプリクライアントID 
 AWS_COGNITO_CLIENT_SECRET_C=  # アプリクライアントシークレット
 AWS_COGNITO_USER_POOL_ID_C=   # Cognito User Pool ID 
+
+#DB_EXPOSE_PORT_C=
+DB_HOST_C=db
+DB_NAME_C=sso-example_local
+DB_USER_C=dbuser
+DB_PASS_C=secret
+DB_ROOT_PASS_C=top_secret
+REDIS_HOST_C=redis
 ```
 
     
@@ -124,9 +134,11 @@ logout_urls = [
 1. applications/run/.env.local の全項目を設定
 2. cd /path/to/applications/run
 3. make local  # local用 .env をコピーしてローカル環境を起動
-4. make cl     # Laravel コンテナに入る
+4. make cln    # Laravel コンテナに入る
   4.1. make vendor  # composer install など
-  4.2. exit 
+  4.2. make clr     # キャッシュ類のクリア
+  4.3. make migrate # DB初期化
+  4.4. exit 
 5. make web    # フロントエンド コンテナに入る
   5.1. npm i        # ライブラリインストール（１回でOK）
   5.2. npm run dev  # jsビルド 
