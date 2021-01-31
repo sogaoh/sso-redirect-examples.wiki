@@ -39,13 +39,13 @@ AWS_COGNITO_CLIENT_ID_C=      # アプリクライアントID
 AWS_COGNITO_CLIENT_SECRET_C=  # アプリクライアントシークレット
 AWS_COGNITO_USER_POOL_ID_C=   # Cognito User Pool ID 
 
-#DB_EXPOSE_PORT_C=
-DB_HOST_C=db
-DB_NAME_C=sso-example_local
-DB_USER_C=dbuser
-DB_PASS_C=secret
-DB_ROOT_PASS_C=top_secret
-REDIS_HOST_C=redis
+#DB_EXPOSE_PORT_C=            # ローカルから MySQL DB に接続するポートを変える場合に設定してください
+DB_HOST_C=db                  # DBホスト名 （docker-composeで起動する場合、service名）
+DB_NAME_C=sso-example_local   # データベース名
+DB_USER_C=dbuser              # DB接続ユーザー
+DB_PASS_C=secret              # DB接続辞のパスワード
+DB_ROOT_PASS_C=top_secret     # MySQL DB の root パスワード
+REDIS_HOST_C=redis            # Redisホスト名 （docker-composeで起動する場合、service名）
 ```
 
     
